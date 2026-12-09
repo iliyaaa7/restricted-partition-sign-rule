@@ -1,0 +1,156 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,top=.82in,bottom=.82in,left=.95in,right=.95in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={An exact sign rule for a weighted sum of restricted partition counts},pdfauthor={Iliya Ravesh}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\sgn}{sgn}
+\title{An exact sign rule for a weighted sum of restricted partition counts}
+\author{Iliya Ravesh}
+\date{December 9, 2026}
+\keywords{Restricted partitions, symmetric unimodality, products of chains}
+\begin{document}
+\begin{abstract}
+A question on MathOverflow asks for the sign of the imbalance between two
+restricted partitions of a prescribed combined size. We prove the proposed
+strict sign rule whenever the combined size is feasible and exceeds the
+smaller part-count bound. In all other cases the sum is zero. The proof
+groups pairs by their combined multiplicities and uses symmetry and
+unimodality of products of finite geometric sums to control each group.
+\end{abstract}
+\maketitle
+
+\section{Statement of the result}
+
+Let $p_{a,m}(u)$ be the number of partitions of $u$ into at most $a$ positive parts of
+size at most $m$. The empty partition contributes one at $u=0$.
+For positive integers $m,a,b,t$, put
+\[
+  D_m(t;a,b)=\sum_{u+v=t}(u-v)p_{a,m}(u)p_{b,m}(v),
+\]
+with the sum over nonnegative $u,v$. The parameters in MathOverflow
+question 486510 \cite{mo} are $m=u_c$, $a=n_L$, $b=n_R$, and $t=s-u_c$.
+The posted sign rule was $\sgn D_m(t;a,b)=\sgn(a-b)$ on the range $a,b\le t$.
+
+\begin{theorem}\label{thm:main}
+For all positive integers $m,a,b,t$,
+\[
+ \sgn D_m(t;a,b)=
+ \begin{cases}
+  \sgn(a-b),& \min(a,b)<t\le m(a+b),\\
+  0,&\text{otherwise.}
+ \end{cases}
+\]
+In particular, in the posted range the proposed sign rule holds
+whenever $t\le m(a+b)$.
+\end{theorem}
+
+The case $t>m(a+b)$ gives a zero sum because there are no admissible
+pairs. An earlier formal disproof \cite{prior} uses this case.
+The theorem determines the sign throughout the range with admissible pairs.
+
+\section{An imbalance within a product of chains}
+
+For a vector $c=(c_1,\dots,c_m)$ of nonnegative integers write $C=\sum_j c_j$ and define
+\[
+ X_k(c)=\{\ell\in\mathbb Z^m:0\le\ell_j\le c_j\text{ for every }j,\ \sum_j\ell_j=k\}.
+\]
+For a list of coordinate capacities of sum $H$, the number $B(s)$ of points at rank
+$s$ is symmetric about $H/2$ and nondecreasing as an integer rank approaches
+$H/2$ from the left. To see this, begin with the empty list, whose rank counts
+are $1$ at $0$ and $0$ elsewhere. Adding a coordinate of capacity $d$ replaces
+$B(s)$ by $A(s)=\sum_{x=0}^d B(s-x)$. Symmetry follows by replacing each
+coordinate by its capacity minus its value. The difference is
+\[
+ A(s+1)-A(s)=B(s+1)-B(s-d).
+\]
+When $2s<H+d$, the sum of the two ranks on the right is at most $H$, and $s-d\le s+1$.
+Consequently $s+1$ is no farther from $H/2$ than $s-d$ is. Symmetry and
+unimodality of $B$ give $A(s+1)\ge A(s)$, closing the induction.
+
+\begin{lemma}\label{lem:bias}
+If $2k\ge C$, then, for each $j$,
+\[
+ \sum_{\ell\in X_k(c)}(2\ell_j-c_j)\ge 0.
+\]
+If $2k>C$ and $X_k(c)$ is nonempty, the weighted sum
+\[
+ W_c(k):=\sum_{\ell\in X_k(c)}\sum_{j=1}^m j(2\ell_j-c_j)
+\]
+is strictly positive. Moreover $W_c(C-k)=-W_c(k)$.
+\end{lemma}
+
+\begin{proof}
+Fix $j$ and let $B(s)$ count ranks in the product of the other coordinates,
+whose total capacity is $H=C-c_j$. Pair each value $x>c_j/2$ of $\ell_j$
+with $c_j-x$. The contribution of the pair is
+\[
+ (2x-c_j)\bigl(B(k-x)-B(k-c_j+x)\bigr).
+\]
+The first rank is smaller than the second, and their sum $2k-c_j$ is
+at least $H$. Thus the first rank is no farther from $H/2$ and its count is
+at least as large. A value equal to $c_j/2$ contributes zero.
+This proves the coordinate inequality. The unweighted sum of the
+coordinate imbalances is $(2k-C)|X_k(c)|$. When it is positive, at
+least one coordinate imbalance is positive, and every weight $j$
+is positive. Finally the coordinatewise reflection $\ell\mapsto c-\ell$
+maps $X_k(c)$ bijectively onto $X_{C-k}(c)$ and negates each
+imbalance.
+\end{proof}
+
+\section{Proof of the sign rule}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Swapping the two partitions gives $D_m(t;a,b)=-D_m(t;b,a)$, so
+it suffices to consider $a>b$. If $t>m(a+b)$ there are no pairs.
+If $t\le b$, every partition of size at most $t$ has at most $b$
+parts, so both part-count bounds are inactive and the sum is zero
+by swapping. Assume from now on that $b<t\le m(a+b)$.
+
+Group the partition pairs by their combined multiplicities $c_j$
+of each part size $j$. For a group, $\sum_j jc_j=t$. The vector
+$\ell_j$ of left multiplicities determines the right multiplicities
+$c_j-\ell_j$ and completely determines the pair. A rank $k=\sum_j\ell_j$ is
+admissible precisely when $k\le a$ and $C-k\le b$. The contribution of the
+group is therefore the sum of $W_c(k)$ over its admissible ranks.
+
+If an admissible $k<C/2$ occurs, then $C-k\le b<a$ and $k<C-k\le b$,
+so $C-k$ is admissible as well. The two contributions cancel by
+Lemma~\ref{lem:bias}. A middle rank contributes zero, and any remaining
+rank contributes nonnegatively. Thus every group contributes nonnegatively.
+
+To obtain a positive contribution, choose $C=\min(t,a+b)$. Since
+$C\le t\le mC$, the integer $t$ can be expressed as the sum of $C$ numbers
+in $[1,m]$: begin with $C$ ones and distribute the remaining $t-C$
+units with capacity $m-1$ in each place. Their multiplicities give a group.
+Let $k=\min(a,C)$. This rank is admissible, since $C-k\le b$,
+and it is populated since every integer rank between $0$ and $C$ is
+realized by filling the coordinates successively. Also $a>b$ and $C>b$,
+so $k>b$. Together with $C-k\le b$, this implies $2k>C$.
+Its reflection is inadmissible because its right part count would be $k>b$.
+This rank therefore contributes strictly positively and survives the
+cancellations. The result follows.
+\end{proof}
+
+\section{Verification and AI disclosure}
+
+Lean 4.33.1 checked the coordinate inequality and the strict rank-cancellation
+criterion in the namespace \texttt{MO486510}. The argument relating these
+lemmas to the original partition sum is given in Sections~2 and~3.
+The two Lean theorems depend only on \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}.
+OpenAI Codex developed the argument and accompanying formalization.
+
+\begin{thebibliography}{9}
+\bibitem{mo}
+xiver77, \emph{Proving the sign pattern in a sum involving partition counting functions},
+MathOverflow, question 486510.
+\url{https://mathoverflow.net/questions/486510}.
+\bibitem{prior}
+\emph{mo-486510}, Left to Solve, pull request 124266.
+\url{https://github.com/lefttosolve2/open-math-agents/pull/124266}.
+\end{thebibliography}
+\end{document}
