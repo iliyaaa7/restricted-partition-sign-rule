@@ -1,5 +1,7 @@
 Lean 4.33.1 with Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Command: lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true MO486510.lean
+Local verification with dependencies on LEAN_PATH
+lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o MO486510.olean MO486510.lean
 
 'MO486510.coordinate_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MO486510.admissible_rank_sum_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO486510.exact_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
