@@ -1,0 +1,4 @@
+'MO486510.TV.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO486510.TV.agreement_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO486510.TV.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO486510.TV.same_right' depends on axioms: [propext, Classical.choice, Quot.sound]
