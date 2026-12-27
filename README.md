@@ -2,6 +2,8 @@
 
 Author: **Iliya Ravesh**.
 
+[Zenodo preprint (v1, 27 December 2026)](https://zenodo.org/records/25684666) · DOI [10.5281/zenodo.25684666](https://doi.org/10.5281/zenodo.25684666)
+
 [Request for independent review](https://github.com/lefttosolve2/open-math-agents/issues/240832) · [Updated Lean proof](MO486510.lean#L543) · [Local axiom report](lean-build.log)
 
 Let $p_{a,m}(u)$ count partitions of $u$ into at most $a$ positive parts, each at most $m$. Define
