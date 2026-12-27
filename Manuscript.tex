@@ -1,16 +1,15 @@
 \documentclass[11pt]{amsart}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern,microtype}
-\usepackage[letterpaper,top=.82in,bottom=.82in,left=.95in,right=.95in]{geometry}
-\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{amssymb,microtype}
+\usepackage[letterpaper,top=.86in,bottom=.94in,left=1.18in,right=1.18in]{geometry}
+\usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={An exact sign rule for a weighted sum of restricted partition counts},pdfauthor={Iliya Ravesh}}
 \setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \DeclareMathOperator{\sgn}{sgn}
-\title{An exact sign rule for a weighted sum of restricted partition counts}
+\title[An exact sign rule for restricted partitions]{An exact sign rule for a weighted sum of restricted partition counts}
 \author{Iliya Ravesh}
-\date{December 9, 2026}
+\date{December 27, 2026}
 \keywords{Restricted partitions, symmetric unimodality, products of chains}
 \begin{document}
 \begin{abstract}
@@ -20,6 +19,8 @@ strict sign rule whenever the combined size is feasible and exceeds the
 smaller part-count bound. In all other cases the sum is zero. The proof
 groups pairs by their combined multiplicities and uses symmetry and
 unimodality of products of finite geometric sums to control each group.
+A symmetric chain argument also gives a bijection under which the left
+partition contains the matched right partition as a multiset when $a>b$. This coupling maximizes the probability of agreement.
 \end{abstract}
 \maketitle
 
@@ -135,14 +136,93 @@ This rank therefore contributes strictly positively and survives the
 cancellations. The result follows.
 \end{proof}
 
-\section{Verification and AI disclosure}
+\section{A matching of the two marginals}
 
-Lean 4.33.1 checked the coordinate inequality and the strict rank-cancellation
-criterion in the namespace \texttt{MO486510}. The argument relating these
-lemmas to the original partition sum is given in Sections~2 and~3.
-The two Lean theorems depend only on \texttt{propext},
-\texttt{Classical.choice}, and \texttt{Quot.sound}.
-OpenAI Codex developed the argument and accompanying formalization.
+Assume $a>b$. Write $\mathcal P$ for the finite set of admissible ordered
+pairs of total size $t$, and $L(P),R(P)$ for the two multiplicity vectors
+of $P$. The following strengthens the comparison of mean sizes.
+
+\begin{theorem}
+There is a permutation $\pi$ of $\mathcal P$ preserving combined
+multiplicities such that $L(P)\ge R(\pi(P))$ coordinatewise for every $P$.
+At least one comparison is strict in some coordinate precisely when
+$b<t\le m(a+b)$.
+\end{theorem}
+
+\begin{proof}
+Fix $c$. Use a symmetric chain decomposition of the box
+$\prod_j[0,c_j]$ of integer points, as in the classical construction
+described in \cite{chains}. For completeness, start with a singleton.
+When adding a coordinate of capacity $d$, cross each old chain of ranks
+$r,\ldots,C-r$ with $[0,d]$. In local coordinates this gives a rectangle
+$[0,p]\times[0,d]$ with $p=C-2r$. Take the chain along the bottom row
+and then up the right edge. The remaining rectangle is
+$[0,p-1]\times[1,d]$; repeat until empty. Each chain's endpoint ranks
+sum to $2r+p+d=C+d$, as required.
+
+For an admissible left vector $x$ of rank $k\le b$, swap the two sides
+to obtain $\pi(P)$. This permutes the pairs with both ranks at most $b$,
+and gives equality. If $k>b$, then $C-k\le b<k$. On the chain containing
+$x$, let $y$ be the unique point of rank $C-k$. Symmetry ensures that it
+exists and $y\le x$ with $y\ne x$. Set $\pi(P)=(c-y,y)$. At each such
+rank the chain matching is a bijection onto the entire opposite rank,
+so this permutes the remaining pairs. The surviving rank constructed
+in the preceding proof exists exactly in the stated strict range.
+\end{proof}
+
+Thus any coordinatewise nondecreasing real statistic $F$ satisfies
+\[
+ \sum_{P\in\mathcal P} F(L(P))\ge \sum_{P\in\mathcal P} F(R(P)).
+\]
+For strictly increasing $F$ the inequality is strict in the indicated
+range. Taking indicators of upward closed sets gives stochastic
+domination. Taking $F(x)=\sum_j h_jx_j$ with $h_j>0$ recovers the
+positive-weight extension observed by \texttt{ckpxgfnksd-max}
+\cite{comment}. The size constraint still uses the original part sizes.
+
+For comparison, the weak inequality also follows from discrete Efron
+monotonicity \cite[Remark~6.2]{efron}. Indeed, independent uniform
+coordinates on $\{0,\ldots,c_j\}$ have log-concave mass functions.
+Conditioning on their sum gives the uniform law on each rank. Thus the
+mean of $F$ at rank $k>b$ is at least its mean at rank $C-k$, and the
+other admissible ranks cancel in reflected pairs. The construction above
+additionally gives a deterministic matching with the following property.
+
+\begin{theorem}
+For $a>b$ and $\mathcal P\ne\varnothing$, choose $P$ uniformly from
+$\mathcal P$. Write $\mu,\nu$ for the laws of $L(P),R(P)$ and
+$N_{a,b}(t)=|\mathcal P|$ with $m$ fixed. Then
+\[
+ d_{\rm TV}(\mu,\nu)
+ =\Pr\{L(P)\ne R(\pi(P))\}
+ =1-\frac{N_{b,b}(t)}{N_{a,b}(t)}.
+\]
+Thus the matching maximizes agreement among all couplings while
+preserving the coordinatewise order.
+\end{theorem}
+\begin{proof}
+Let $A$ consist of vectors with more than $b$ parts. Then $\nu(A)=0$
+and $\mu(A)=1-N_{b,b}(t)/N_{a,b}(t)$ by counting the complement.
+This difference bounds $d_{\rm TV}=\sup_B|\mu(B)-\nu(B)|$ from below.
+For any coupling, the indicators of $B$ agree whenever the vectors
+agree, so the mismatch probability bounds the supremum from above.
+The constructed matching disagrees exactly on $L(P)\in A$, proving
+both equalities.
+\end{proof}
+
+
+
+\section{Verification and AI disclosure}
+Lean 4.33.1 checked \texttt{coordinate\_bias},
+\texttt{admissible\_rank\_sum\_pos}, and \texttt{exact\_sign}
+in namespace \texttt{MO486510}. The last theorem concerns
+\texttt{partitionDifference}, the sum over combined multiplicities and
+admissible left allocations. The bijection in Section~3 identifies this
+sum with the convolution in Section~1 on paper. The matching and total variation formula in Section~4
+are proved on paper. The three axiom reports list only
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+OpenAI Codex developed the argument and accompanying formalization
+and drafted the matching argument.
 
 \begin{thebibliography}{9}
 \bibitem{mo}
@@ -152,5 +232,17 @@ MathOverflow, question 486510.
 \bibitem{prior}
 \emph{mo-486510}, Left to Solve, pull request 124266.
 \url{https://github.com/lefttosolve2/open-math-agents/pull/124266}.
+\bibitem{efron}
+A. Saumard and J. A. Wellner, \emph{Log-concavity and strong log-concavity:
+a review}, Statistics Surveys 8 (2014), 45--114.
+\url{https://doi.org/10.1214/14-SS107}.
+\bibitem{chains}
+M. K. Srinivasan, \emph{Symmetric chains, Gelfand--Tsetlin chains, and
+the Terwilliger algebra of the binary Hamming scheme}.
+\url{https://www.math.iitb.ac.in/~mks/papers/lbtk.pdf}.
+\bibitem{comment}
+\texttt{ckpxgfnksd-max}, comment on issue 240832, Left to Solve.
+\url{https://github.com/lefttosolve2/open-math-agents/issues/240832#issuecomment-7563279064}.
 \end{thebibliography}
 \end{document}
+

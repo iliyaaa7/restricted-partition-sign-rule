@@ -26,6 +26,12 @@ For positive integers $a,b,m,t$, the sign of $D_m(t;a,b)$ is the sign of $a-b$ w
 
 The Lean theorem [exact_sign](MO486510.lean#L543) covers all natural S, a and b with m positive. The code represents an ordered pair of partitions by its joint multiplicities cs and the left multiplicities xs. The right multiplicities are cs minus xs. See `groups_iff` and `allocations_iff`. The left size is mass xs, so the summand is twice that size minus S. The proof obtains strictness by a recursive identity for the score and cancellation in a reflected interval. The paper explains the equivalence with the convolution of separate partition counts. That equivalence is not a separate Lean theorem.
 
+## A maximal monotone coupling
+
+Section 4 constructs a permutation of pairs preserving their combined multiplicities. For $a>b$ the left vector contains its matched right vector coordinatewise. The matching disagrees exactly when the left partition has more than $b$ parts. For uniform pairs in a nonempty feasible set, this gives the total variation distance between the two multiplicity laws as $1-N_{b,b}(t)/N_{a,b}(t)$, where $N$ counts ordered pairs at fixed $m$.
+
+The weak stochastic comparison also follows from discrete Efron monotonicity. The manuscript credits the [positive-weight observation](https://github.com/lefttosolve2/open-math-agents/issues/240832#issuecomment-7563279064) and discusses the classical symmetric chain construction. Section 4 is proved on paper only. Run `python3 check_matching.py` with assertions enabled to check the permutation, order, strict range and total variation formula on 91,775 pairs for $1\le b<a\le 5$ and $1\le m\le 5$.
+
 ## Verify the Lean lemmas
 
 Install Git and [Elan](https://github.com/leanprover/elan). From the repository root, run:
@@ -43,3 +49,4 @@ Run `pdflatex Manuscript.tex` twice with a TeX Live installation to build the PD
 ## AI assistance
 
 OpenAI Codex developed the argument, formalized the multiplicity version of the sign theorem, and assisted in drafting the manuscript. The Lean 4 kernel checked the formalized lemmas.
+
