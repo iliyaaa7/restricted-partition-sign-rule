@@ -30,12 +30,14 @@ The Lean theorem [exact_sign](MO486510.lean#L543) covers all natural S, a and b 
 
 Section 4 constructs a permutation of pairs preserving their combined multiplicities. For $a>b$ the left vector contains its matched right vector coordinatewise. The matching disagrees exactly when the left partition has more than $b$ parts. For uniform pairs in a nonempty feasible set, this gives the total variation distance between the two multiplicity laws as $1-N_{b,b}(t)/N_{a,b}(t)$, where $N$ counts ordered pairs at fixed $m$.
 
-The weak stochastic comparison also follows from discrete Efron monotonicity. The manuscript credits the [positive-weight observation](https://github.com/lefttosolve2/open-math-agents/issues/240832#issuecomment-7563279064) and discusses the classical symmetric chain construction. The [Lean supplement](TotalVariation.lean) extends the verification beyond the dated PDF. See the [axiom report](total-variation.log).
+The weak stochastic comparison also follows from discrete Efron monotonicity. The manuscript credits the [positive-weight observation](https://github.com/lefttosolve2/open-math-agents/issues/240832#issuecomment-7563279064) and discusses the classical symmetric chain construction. See the [full verification log](verification.log) and the [formal statement of Theorem 3](OrderedCoupling.lean#L118).
 
 - `TV.mem_pairs` identifies the finite sample with pairs of multiplicity vectors of the prescribed lengths, total mass and caps.
 - `TV.maximal` proves that the largest absolute difference of the two event probabilities is exactly the stated rational number, and gives an attaining mismatch rate.
 - `TV.invol`, `TV.closed` and `TV.same_right` verify a simpler permutation that swaps the partitions when both have at most $b$ parts and fixes every other pair. This suffices for maximal agreement. It need not preserve coordinatewise order.
-- `TV.optimal` gives the lower bound for every deterministic reassignment with the same right marginal on the uniform sample. `TV.agreement_rate` transfers the formula to any matching satisfying the paper's agreement criterion. The symmetric chain construction, its order property and the argument for arbitrary randomized couplings remain on paper.
+- `TV.optimal` gives the lower bound for every deterministic reassignment with the same right marginal on the uniform sample. `TV.agreement_rate` transfers the formula to any matching satisfying the paper's agreement criterion. The argument for arbitrary randomized couplings is given on paper.
+- [ChainMatching.lean](ChainMatching.lean) records rectangle layers recursively. `find_rank` constructs the point at a prescribed chain rank and `ordered` proves monotonicity and uniqueness.
+- [OrderedCoupling.lean](OrderedCoupling.lean) proves `TV.ordered_coupling`. One permutation of the finite sample preserves combined multiplicities, dominates the matched right vector coordinatewise, realizes the exact strictness range and attains the mismatch rate of Theorem 4.
 
 Run `python3 check_matching.py` with assertions enabled to check the permutation, order, strict range and total variation formula on 91,775 pairs for $1\le b<a\le 5$ and $1\le m\le 5$.
 
@@ -46,8 +48,7 @@ Install Git and [Elan](https://github.com/leanprover/elan). From the repository 
 ```sh
 lake update
 lake exe cache get
-lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o MO486510.olean MO486510.lean
-lake env bash -c 'LEAN_PATH=".:$LEAN_PATH" lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true TotalVariation.lean'
+lake env bash verify.sh
 ```
 
 The project pins Lean **4.33.1** and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`. The reported Lean theorems depend only on `propext`, `Classical.choice`, and `Quot.sound`.
@@ -56,5 +57,5 @@ Run `pdflatex Manuscript.tex` twice with a TeX Live installation to build the PD
 
 ## AI assistance
 
-OpenAI Codex developed the argument, formalized the multiplicity version of the sign theorem and the finite total variation calculation, and assisted in drafting the manuscript. The Lean 4 kernel checked the formalized lemmas.
+OpenAI Codex developed the argument, formalized the sign theorem in multiplicity coordinates, the ordered matching and the finite total variation calculation, and assisted in drafting the manuscript. The Lean 4 kernel checked the formalized lemmas.
 

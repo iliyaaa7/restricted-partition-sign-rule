@@ -160,6 +160,16 @@ and then up the right edge. The remaining rectangle is
 $[0,p-1]\times[1,d]$; repeat until empty. Each chain's endpoint ranks
 sum to $2r+p+d=C+d$, as required.
 
+More explicitly, the point $(u,v)$ has layer index
+$h=\min(v,p-u)$, counting from zero. On this layer the point of
+local rank $s$ is given by
+\[
+ u=\min(s-h,p-h),\qquad v=s-u,\qquad h\le s\le p+d-h.
+\]
+Indeed, the bottom segment has $v=h$ and the right segment has
+$u=p-h$. These formulas give a unique point at each indicated rank
+and make both coordinates nondecreasing in $s$.
+
 For an admissible left vector $x$ of rank $k\le b$, swap the two sides
 to obtain $\pi(P)$. This permutes the pairs with both ranks at most $b$,
 and gives equality. If $k>b$, then $C-k\le b<k$. On the chain containing
@@ -213,16 +223,27 @@ both equalities.
 
 
 \section{Verification and AI disclosure}
-Lean 4.33.1 checked \texttt{coordinate\_bias},
-\texttt{admissible\_rank\_sum\_pos}, and \texttt{exact\_sign}
-in namespace \texttt{MO486510}. The last theorem concerns
-\texttt{partitionDifference}, the sum over combined multiplicities and
-admissible left allocations. The bijection in Section~3 identifies this
-sum with the convolution in Section~1 on paper. The matching and total variation formula in Section~4
-are proved on paper. The three axiom reports list only
-\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
-OpenAI Codex developed the argument and accompanying formalization
-and drafted the matching argument.
+The accompanying Lean 4.33.1 development is available at
+\url{https://github.com/iliyaaa7/restricted-partition-sign-rule}.
+In \texttt{MO486510}, the theorem \texttt{exact\_sign} proves the sign rule
+for the sum over joint multiplicities and admissible left allocations.
+The bijection in Section~3 identifies this sum with the convolution
+of partition counts in Section~1. This identification is given on paper.
+
+In \texttt{MO486510.TV}, the theorem \texttt{ordered\_coupling} proves
+Theorem~3 for pairs of multiplicity vectors. The formal construction
+records the successive layer indices, adding the head coordinate to the
+box for the tail. The lemma \texttt{find\_rank} gives existence at every
+rank on the chain, and \texttt{ordered} gives comparability and uniqueness.
+The resulting permutation satisfies the mismatch identity in Theorem~4.
+The theorem \texttt{maximal} computes the largest absolute difference of
+event probabilities over all sets of multiplicity vectors, using rational
+arithmetic. The argument for arbitrary randomized couplings is given on
+paper. The axiom reports list only \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+OpenAI Codex developed the proofs and Lean formalization and assisted
+in drafting this manuscript.
 
 \begin{thebibliography}{9}
 \bibitem{mo}
